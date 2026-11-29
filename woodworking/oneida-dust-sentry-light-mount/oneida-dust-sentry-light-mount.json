@@ -1,0 +1,13 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "starting-point": {
+            "cornerSideLength": "25",
+            "mountingHoleDiameter": "5",
+            "mountingHoleSpacing": "95",
+            "plateHeight": "85",
+            "plateThickness": "5",
+            "plateWidth": "110"
+        }
+    }
+}
