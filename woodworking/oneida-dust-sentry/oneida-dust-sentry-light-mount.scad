@@ -1,28 +1,44 @@
 /* [Plate] */
+// Overall plate width, in millimeters.
 plateWidth = 110;
+// Overall plate height, in millimeters.
 plateHeight = 85;
+// Thickness of the plate, in millimeters.
 plateThickness = 2.5;
+// Length of each diagonal corner cut, in millimeters.
 cornerSideLength = 25;
 
 /* [Mounting Holes] */
+// Diameter of each mounting hole, in millimeters.
 mountingHoleDiameter = 2;
+// Center-to-center spacing of the mounting holes, in millimeters.
 mountingHoleSpacing = 95;
 
 /* [Drum] */
+// Circumference of the drum surface, in millimeters.
 drumPerimeter = 1180;
 
 /* [Magnets] */
+// Diameter of each magnet pocket and magnet, in millimeters.
 magnetDiameter = 20;
+// Thickness of each magnet, in millimeters.
 magnetThickness = 3;
+// Radial clearance between the magnet and pocket, in millimeters.
 magnetFitClearance = 0.1;
+// Extra pocket depth behind the magnet, in millimeters.
 magnetRecess = 0.1;
+// Horizontal distance from center to each magnet, in millimeters.
 magnetOffsetX = 30;
+// Vertical distance from center to each magnet, in millimeters.
 magnetOffsetY = 25;
+// Diameter of the hole used to push out each magnet, in millimeters.
 magnetPushHoleDiameter = 4;
 
-{ }
+/* [Render] */
+// Circle and curve segment count; higher values are smoother but render more slowly.
+renderQuality = 128;
 
-$fn = 128;
+$fn = renderQuality;
 
 drumRadius = drumPerimeter / (2 * PI);
 magnetPocketDepth = magnetThickness + magnetRecess;
