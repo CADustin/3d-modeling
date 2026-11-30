@@ -2,10 +2,23 @@
     "fileFormatVersion": "1",
     "parameterSets": {
         "starting-point": {
+            "adapterWidth": "50",
             "adapterHeight": "65",
             "adapterThickness": "27",
-            "adapterWidth": "50",
-            "fitClearance": "1"
+            "fitClearance": "1",
+            "wallThickness": "3",
+            "frontLipWidth": "8",
+            "bottomSupportWidth": "10",
+            "backThickness": "5",
+            "curveBack": "true",
+            "drumPerimeter": "1180",
+            "magnetDiameter": "20",
+            "magnetThickness": "3",
+            "magnetFitClearance": "0.1",
+            "magnetRecess": "0.1",
+            "magnetRim": "1.5",
+            "magnetPushHoleDiameter": "4",
+            "renderQuality": "128"
         }
     }
 }
