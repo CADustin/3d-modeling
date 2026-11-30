@@ -14,8 +14,8 @@ drumPerimeter = 1180;
 /* [Magnets] */
 magnetDiameter = 20;
 magnetThickness = 3;
-magnetFitClearance = 0.3;
-magnetRecess = 0.2;
+magnetFitClearance = 0.1;
+magnetRecess = 0.1;
 magnetOffsetX = 30;
 magnetOffsetY = 25;
 magnetPushHoleDiameter = 4;
