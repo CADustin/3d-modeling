@@ -1,11 +1,11 @@
 /* [Plate] */
 plateWidth = 110;
 plateHeight = 85;
-plateThickness = 3;
+plateThickness = 2.5;
 cornerSideLength = 25;
 
 /* [Mounting Holes] */
-mountingHoleDiameter = 5;
+mountingHoleDiameter = 2;
 mountingHoleSpacing = 95;
 
 /* [Drum] */
@@ -18,6 +18,7 @@ magnetFitClearance = 0.3;
 magnetRecess = 0.2;
 magnetOffsetX = 30;
 magnetOffsetY = 25;
+magnetPushHoleDiameter = 4;
 
 { }
 
@@ -45,14 +46,18 @@ platePoints = [
 module magnetPocket(magnetX, magnetY) {
     magnetAngle = asin(magnetX / drumRadius);
     magnetSurfaceZ = -drumRadius + sqrt(drumRadius * drumRadius - magnetX * magnetX);
+    pushHoleLength = (plateThickness - magnetSurfaceZ
+        + magnetPushHoleDiameter / 2 * abs(sin(magnetAngle))) / cos(magnetAngle) + 1;
 
     translate([magnetX, magnetY, magnetSurfaceZ])
-        rotate([0, magnetAngle, 0])
+        rotate([0, magnetAngle, 0]) {
             translate([0, 0, -magnetEntryAllowance])
                 cylinder(
                     d = magnetDiameter + magnetFitClearance,
                     h = magnetPocketDepth + magnetEntryAllowance
                 );
+            cylinder(d = magnetPushHoleDiameter, h = pushHoleLength);
+        }
 }
 
 translate([0, 0, plateThickness])
