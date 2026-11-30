@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "starting-point": {
+            "cableHeight": "3",
+            "cableWidth": "5",
+            "magnetDiameter": "6",
+            "magnetThickness": "3"
+        }
+    }
+}
