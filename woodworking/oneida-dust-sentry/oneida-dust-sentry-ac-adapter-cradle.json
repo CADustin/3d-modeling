@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "starting-point": {
+            "adapterHeight": "65",
+            "adapterThickness": "27",
+            "adapterWidth": "50",
+            "fitClearance": "1"
+        }
+    }
+}
