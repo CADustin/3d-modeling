@@ -6,22 +6,49 @@
 /* [Adapter] */
 // Width of the adapter body from side to side.
 adapterWidth = 50; // [10:0.5:200]
+
 // Height of the adapter body from top to bottom.
 adapterHeight = 65; // [10:0.5:300]
+
 // Depth of the adapter body, from the drum-facing side to the outer side.
 adapterThickness = 27; // [5:0.5:100]
+
 // Extra clearance around the adapter width, height, and depth.
 fitClearance = 1; // [0:0.1:5]
 
 /* [Cradle] */
 // Thickness of the left and right side walls.
 wallThickness = 3; // [1:0.1:10]
+
 // Width of the retaining lip across the top of each side wall.
 frontLipWidth = 8; // [1:0.5:30]
+
 // Width of the support under each side of the adapter.
 bottomSupportWidth = 10; // [1:0.5:30]
+
 // Thickness of the plate behind the adapter.
 backThickness = 5; // [1:0.1:20]
+
+/* [Magnets] */
+// Diameter of each magnet and its circular pocket.
+magnetDiameter = 20; // [3:0.1:50]
+
+// Thickness of each magnet.
+magnetThickness = 3; // [1:0.1:20]
+
+// Radial clearance between each magnet and its pocket.
+magnetFitClearance = 0.1; // [0:0.05:2]
+
+// Extra pocket depth behind the magnet so it may sit below the drum surface.
+magnetRecess = 0.1; // [0:0.05:2]
+
+// Material kept around the outside edge of each magnet pocket.
+magnetRim = 1.5; // [0.5:0.1:10]
+
+// Diameter of the hole used to push a magnet out of its pocket.
+magnetPushHoleDiameter = 4; // [1:0.5:20]
+
+{ }
 
 /* [Drum] */
 // Match the cradle back to the curved drum surface.
@@ -29,25 +56,9 @@ curveBack = true;
 // Circumference of the drum surface.
 drumPerimeter = 1180; // [600:10:2000]
 
-/* [Magnets] */
-// Diameter of each magnet and its circular pocket.
-magnetDiameter = 20; // [3:0.1:50]
-// Thickness of each magnet.
-magnetThickness = 3; // [1:0.1:20]
-// Radial clearance between each magnet and its pocket.
-magnetFitClearance = 0.1; // [0:0.05:2]
-// Extra pocket depth behind the magnet so it may sit below the drum surface.
-magnetRecess = 0.1; // [0:0.05:2]
-// Material kept around the outside edge of each magnet pocket.
-magnetRim = 1.5; // [0.5:0.1:10]
-// Diameter of the hole used to push a magnet out of its pocket.
-magnetPushHoleDiameter = 4; // [1:0.5:20]
-
 /* [Render] */
 // Circle and curve segment count; higher values are smoother but render more slowly.
 renderQuality = 128; // [24:8:256]
-
-{ }
 
 $fn = renderQuality;
 
