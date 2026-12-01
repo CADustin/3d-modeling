@@ -14,8 +14,6 @@
             "drumPerimeter": "1180",
             "magnetDiameter": "20",
             "magnetThickness": "3",
-            "magnetFitClearance": "0.1",
-            "magnetRecess": "0.1",
             "magnetRim": "1.5",
             "magnetPushHoleDiameter": "4",
             "renderQuality": "128"

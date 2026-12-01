@@ -36,12 +36,6 @@ magnetDiameter = 20; // [3:0.1:50]
 // Thickness of each magnet.
 magnetThickness = 3; // [1:0.1:20]
 
-// Radial clearance between each magnet and its pocket.
-magnetFitClearance = 0.1; // [0:0.05:2]
-
-// Extra pocket depth behind the magnet so it may sit below the drum surface.
-magnetRecess = 0.1; // [0:0.05:2]
-
 // Material kept around the outside edge of each magnet pocket.
 magnetRim = 1.5; // [0.5:0.1:10]
 
@@ -66,7 +60,6 @@ innerWidth = adapterWidth + fitClearance;
 innerHeight = adapterHeight + fitClearance;
 innerDepth = adapterThickness + fitClearance;
 drumRadius = drumPerimeter / (2 * PI);
-magnetPocketDepth = magnetThickness + magnetRecess;
 magnetEntryAllowance = 0.4;
 magnetOffsetX = innerWidth / 2 + wallThickness + magnetDiameter / 2 + magnetRim;
 plateWidth = 2 * (magnetOffsetX + magnetDiameter / 2 + magnetRim);
@@ -77,8 +70,8 @@ assert(fitClearance >= 0 && wallThickness > 0 && backThickness > 0);
 assert(frontLipWidth > 0 && frontLipWidth < innerWidth / 2);
 assert(bottomSupportWidth > 0 && bottomSupportWidth < innerWidth / 2);
 assert(magnetDiameter > 0 && magnetThickness > 0 && magnetRim > 0);
-assert(magnetFitClearance >= 0 && magnetRecess >= 0 && magnetPushHoleDiameter > 0);
-assert(backThickness > magnetPocketDepth);
+assert(magnetPushHoleDiameter > 0);
+assert(backThickness > magnetThickness);
 assert(!curveBack || plateWidth / 2 < drumRadius);
 
 module magnetPocket(magnetX) {
@@ -92,8 +85,8 @@ module magnetPocket(magnetX) {
     translate([magnetX, 0, magnetSurfaceZ])
         rotate([0, magnetAngle, 0]) {
             translate([0, 0, -magnetEntryAllowance])
-                cylinder(d = magnetDiameter + magnetFitClearance,
-                    h = magnetPocketDepth + magnetEntryAllowance);
+                cylinder(d = magnetDiameter,
+                    h = magnetThickness + magnetEntryAllowance);
             cylinder(d = magnetPushHoleDiameter, h = pushHoleLength);
         }
 }

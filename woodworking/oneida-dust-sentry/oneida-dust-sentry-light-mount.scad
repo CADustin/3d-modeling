@@ -25,12 +25,6 @@ magnetDiameter = 19.5;
 // Thickness of each magnet, in millimeters.
 magnetThickness = 2.8;
 
-// Radial clearance between the magnet and pocket, in millimeters.
-magnetFitClearance = 0.1;
-
-// Extra pocket depth behind the magnet, in millimeters.
-magnetRecess = 0.1;
-
 // Horizontal distance from center to each magnet, in millimeters.
 magnetOffsetX = 30;
 
@@ -53,7 +47,6 @@ renderQuality = 128;
 $fn = renderQuality;
 
 drumRadius = drumPerimeter / (2 * PI);
-magnetPocketDepth = magnetThickness + magnetRecess;
 magnetEntryAllowance = 0.4;
 magnetPositions = [
     [-magnetOffsetX, -magnetOffsetY],
@@ -83,8 +76,8 @@ module magnetPocket(magnetX, magnetY) {
         rotate([0, magnetAngle, 0]) {
             translate([0, 0, -magnetEntryAllowance])
                 cylinder(
-                    d = magnetDiameter + magnetFitClearance,
-                    h = magnetPocketDepth + magnetEntryAllowance
+                    d = magnetDiameter,
+                    h = magnetThickness + magnetEntryAllowance
                 );
             cylinder(d = magnetPushHoleDiameter, h = pushHoleLength);
         }
